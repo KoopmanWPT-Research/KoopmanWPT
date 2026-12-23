@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+data/
+runs/
+replay/fifo
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.npy
+*.log
+.env
+.ruff_cache/
