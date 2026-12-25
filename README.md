@@ -1,12 +1,17 @@
 # WADE: Within-Day Alignment and Day-to-Day Extrapolation for Cloud Workload Forecasting
 
-Use `from koopmanwpt import WADE` to instantiate the model described in the paper. The original implementation name, `KoopmanWPT`, remains valid in existing scripts, configuration files and checkpoints. Both names refer to the same PyTorch class. The command-line interface and the `build` factory are unchanged.
+Import the paper model with `from koopmanwpt import WADE`. The package still exports `KoopmanWPT` as the same PyTorch class for compatibility with existing scripts, configurations and checkpoints.
 
 WADE forecasts one day of cloud workloads from five observed days. The model couples damped rotations of pairs of daily features with a low-rank cosine map. A local branch evaluates 16-sample Haar packets at two block alignments. A separate correction propagates recent deviations, and the final stage pools two statistics over the active channels.
 
 The inputs have shape `[batch, 5 * H, channels]`. The outputs have shape `[batch, H, channels]`. The full model has **20,207 learned parameters** at both supported sampling intervals. Train a separate model for each trace. Keep the complete channel set together at inference because the final stage uses fleet summaries.
 
 ## Environment
+
+```bash
+git clone https://github.com/WADE-Research/WADE.git
+cd WADE
+```
 
 Use Python 3.11 and the versions in requirements.txt. Install the appropriate PyTorch 2.6.0 build for your hardware. A C++17 compiler is needed for the simulator and its tests. The training and evaluation protocol uses FP32.
 
